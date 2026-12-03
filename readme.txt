@@ -16,25 +16,46 @@ Show your prices right on the page. Visitors pick options, see the total change 
 
 https://youtu.be/hpJ1TfwD440
 
-= Why Quote Calculator =
+= Build any calculator =
 
-* **Any service, any price.** Per unit, price tiers, formulas, seasons, weekends and rush orders.
-* **Looks good out of the box.** 6 styles and 5 layouts, colors from your theme.
-* **Ready in minutes.** 9 templates: hourly service, packages, delivery, tickets, lessons and more.
-* **Live total.** The estimate updates with every choice, line by line.
-* **Requests in WordPress.** Each one with the full estimate, statuses and notes, plus emails to you and the customer.
-* **Fits your site.** Block or shortcode, Polylang and WPML, no jQuery, spam protection.
+* **16 field types:** sliders, choices, image options, quantities, dates, time slots, addresses and calculated values
+* **Any price model:** per unit, fixed, price tiers, “from” prices, minimum order, tax and rounding
+* **Prices by date:** seasons, weekends and rush orders change the price automatically
+* **Formulas** with conditions and functions, for anything the presets don't cover
+* **Multi-step forms** with a progress bar
+* **9 ready-made templates:** hourly service, packages, bulk orders, delivery, tickets, lessons, car detailing, translation, loans
+
+= Looks right on any site =
+
+* 6 styles and 5 layouts, colors from your theme palette
+* A live estimate, line by line, that stays in view
+* Block or shortcode; isolated from theme styles
+* Works with Polylang and WPML
+* Fast: no jQuery, files load only where a calculator is shown
+
+= Get requests, not just numbers =
+
+* Every request saved in WordPress with the full estimate, statuses and notes
+* Emails to you and an estimate copy to the customer
+* WhatsApp button with the estimate in the message
+* Spam protection: honeypot, rate limit, Turnstile or hCaptcha
+* The total is recalculated on the server, so it can't be faked
+* Privacy tools: data export, erasure and automatic clean-up
 
 [Live demos](https://www.spacenerd.space/demos/) · [Docs](https://www.spacenerd.space/docs/)
 
 = Pro =
 
-* Conditional logic for fields and steps
-* Repeatable groups, date ranges and file uploads
-* Online payment or deposit: Stripe, PayPal, WooCommerce
-* PDF estimates and replies with a price
-* Promo codes, calendar sync, webhooks and statistics
-* 25 templates, translated into 16 languages
+Everything above, plus:
+
+* **Conditional logic** for fields and whole steps
+* **Repeatable groups:** rooms, guests, items, each with its own subtotal
+* **Date ranges** and **file uploads**
+* **Online payment or deposit:** Stripe, PayPal or WooCommerce
+* **PDF estimates** and replies with a price and a “Pay online” button
+* **Promo codes**, **calendar sync** (iCal), **webhooks** for Zapier, Make or a CRM
+* **Statistics** and Google Analytics events for every step
+* **25 templates**, translated into 16 languages
 
 [Compare Free and Pro](https://www.spacenerd.space/#compare) · [Pro demos](https://www.spacenerd.space/pro-demos/)
 
@@ -58,6 +79,16 @@ Most hosts need an SMTP plugin and a sender address on your own domain. Check wi
 
 No. The total is recalculated on the server.
 
+
+== Formulas ==
+
+Every field has a short name you can use in formulas; `subtotal` is the sum of all priced fields.
+
+Example: `subtotal * urgency + (area > 100 ? 50 : 0)`
+
+== Developers ==
+
+Hooks: `snqc_submitted`, `snqc_currencies`, `snqc_units`, `snqc_rate_limit`, `snqc_front_css`, `snqc_calculator_css`. DOM events on the calculator: `snqc:view`, `snqc:start`, `snqc:form`, `snqc:submitted`, `snqc:whatsapp`.
 
 == External services ==
 
