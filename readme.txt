@@ -77,15 +77,11 @@ No. Create as many calculators as you need and receive any number of requests.
 
 = Do I need WooCommerce? =
 
-No. The plugin works on its own. WooCommerce is only one of the payment options in Pro.
+No. The plugin works on its own, without a shop plugin.
 
 = Does it work with my theme and page builder? =
 
 Yes. Add the “Quote Calculator” block, or paste the shortcode anywhere shortcodes work. Your theme's CSS can't break the calculator, so it looks the same on any site.
-
-= Can customers pay online? =
-
-In Pro: the full amount or a deposit, through Stripe, PayPal or WooCommerce. In the free version visitors send a request with the estimate, and you reply with your terms.
 
 = Where do requests go? =
 
