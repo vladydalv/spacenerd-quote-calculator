@@ -14,6 +14,8 @@ Cost calculator builder: price formulas, step-by-step forms, a live estimate and
 
 Build price calculators for services: cleaning, renovation, printing, rentals, events and more. Visitors see the estimate update as they choose options and send a request with it.
 
+https://youtu.be/hpJ1TfwD440
+
 = Features =
 
 * 16 field types: slider, number, single/multiple choice, dropdown, image choice, options with quantities, switch, date, time of day, text, long text, address, calculated value, fixed amount, heading
