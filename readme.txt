@@ -71,9 +71,9 @@ Everything in the free version, plus:
 
 == Frequently Asked Questions ==
 
-= Is it free? =
+= Is there a limit on calculators or requests? =
 
-Yes. The free version has no limits on calculators, fields or requests. Pro adds online payment, conditional logic, PDF estimates and more.
+No. Create as many calculators as you need and receive any number of requests.
 
 = Do I need WooCommerce? =
 
