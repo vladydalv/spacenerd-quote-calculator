@@ -1,0 +1,2445 @@
+/**
+ * Quote Calculator admin: the product bar and the look of the settings, requests and statistics screens.
+ * Controls stay WordPress components; this file gives them the product's shape and colours.
+ */
+
+body.snqc-app {
+	--ca-ink: #1d2433;
+	--ca-muted: #5b6475;
+	--ca-bar: #151a2d;
+	--ca-bar-soft: #2a3252;
+	--ca-accent: #2747b8;
+	--ca-accent-bright: #5b7cfa;
+	--ca-bg: #f6f7fb;
+	--ca-surface: #fff;
+	--ca-line: #dfe3ef;
+	--ca-soft: #eef1ff;
+	--ca-radius: 16px;
+	--ca-radius-s: 10px;
+	--ca-display: "SNQC Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--wp-admin-theme-color: #2747b8;
+	--wp-admin-theme-color--rgb: 39, 71, 184;
+	--wp-admin-theme-color-darker-10: #213c9c;
+	--wp-admin-theme-color-darker-10--rgb: 33, 60, 156;
+	--wp-admin-theme-color-darker-20: #1b3180;
+	--wp-admin-theme-color-darker-20--rgb: 27, 49, 128;
+	--wp-components-color-accent: #2747b8;
+	--wp-components-color-accent-darker-10: #213c9c;
+	--wp-components-color-accent-darker-20: #1b3180;
+	background: var(--ca-bg);
+}
+
+body.snqc-app #wpcontent {
+	padding-left: 0;
+}
+
+body.snqc-app #wpbody-content > .wrap,
+body.snqc-app #screen-meta,
+body.snqc-app #screen-meta-links {
+	margin-left: 32px;
+	margin-right: 32px;
+}
+
+body.snqc-app #wpfooter {
+	padding-left: 32px;
+}
+
+/* ---------- product bar ---------- */
+
+.snqc-bar {
+	display: flex;
+	align-items: center;
+	gap: 36px;
+	min-height: 60px;
+	padding: 0 32px;
+	background: var(--ca-bar);
+	color: #fff;
+}
+
+.snqc-bar__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--ca-display);
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: -.01em;
+}
+
+.snqc-bar__nav {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.snqc-bar__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border-radius: 8px;
+	color: #c5cbe0;
+	font-size: 14px;
+	text-decoration: none;
+	transition: background .15s, color .15s;
+}
+
+.snqc-bar__link:hover,
+.snqc-bar__link:focus {
+	background: rgba(255, 255, 255, .08);
+	color: #fff;
+	box-shadow: none;
+}
+
+.snqc-bar__link:focus-visible {
+	outline: 2px solid var(--ca-accent-bright);
+	outline-offset: 2px;
+}
+
+.snqc-bar__link.is-current {
+	background: var(--ca-bar-soft);
+	color: #fff;
+}
+
+.snqc-bar__count {
+	min-width: 20px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--ca-accent-bright);
+	color: #0b1026;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+}
+
+.snqc-bar__new {
+	padding: 9px 16px;
+	border-radius: var(--ca-radius-s);
+	background: var(--ca-accent-bright);
+	color: #0b1026;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.snqc-bar__new:hover,
+.snqc-bar__new:focus {
+	background: #7b96ff;
+	color: #0b1026;
+}
+
+.snqc-bar__pro {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-right: -20px;
+	padding: 8px 14px;
+	border: 1px solid rgba(255, 210, 63, .55);
+	border-radius: var(--ca-radius-s);
+	color: #ffd23f;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.snqc-bar__pro .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.snqc-bar__pro:hover,
+.snqc-bar__pro:focus {
+	background: rgba(255, 210, 63, .12);
+	color: #ffe27a;
+}
+
+/* ---------- controls: WordPress components in the product's shape ---------- */
+
+.snqc-app .ca .components-text-control__input,
+.snqc-app .ca .components-select-control__input,
+.snqc-app .ca .components-input-control__backdrop,
+.snqc-app .ca .components-textarea-control__input {
+	border-radius: var(--ca-radius-s) !important;
+}
+
+.snqc-app .ca .components-text-control__input,
+.snqc-app .ca .components-textarea-control__input {
+	border-color: #c9cfe0;
+}
+
+.snqc-app .ca .components-input-control__backdrop {
+	border-color: #c9cfe0 !important;
+}
+
+.snqc-app .ca .components-base-control__label,
+.snqc-app .ca .components-input-control__label {
+	margin-bottom: 6px;
+	color: var(--ca-ink);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.snqc-app .ca .components-base-control__help {
+	color: var(--ca-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.snqc-app .ca .components-button.is-primary,
+.snqc-app .ca .components-button.is-secondary {
+	border-radius: var(--ca-radius-s);
+	font-weight: 500;
+}
+
+.snqc-app .ca .components-button.is-compact {
+	border-radius: 8px;
+}
+
+.snqc-app .ca .components-notice {
+	margin: 0;
+	border-radius: var(--ca-radius-s);
+}
+
+/* ---------- page ---------- */
+
+.ca {
+	--cb-border: var(--ca-line);
+	--cb-muted: var(--ca-muted);
+	--cb-accent: var(--ca-accent);
+	--cb-soft: var(--ca-soft);
+	max-width: 1120px;
+	padding-top: 12px;
+	color: var(--ca-ink);
+	font-size: 14px;
+}
+
+.ca-head {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 32px);
+	z-index: 20;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 16px 24px;
+	margin: 0 -32px 24px;
+	padding: 16px 32px;
+	background: color-mix(in srgb, var(--ca-bg) 92%, transparent);
+	backdrop-filter: blur(8px);
+}
+
+.ca-head__title h1,
+.snqc-app .wrap > h1,
+.snqc-app .wrap > .wp-heading-inline {
+	margin: 0;
+	padding: 0;
+	color: var(--ca-ink);
+	font-family: var(--ca-display);
+	font-size: 30px;
+	font-weight: 700;
+	letter-spacing: -.02em;
+	line-height: 1.2;
+}
+
+.ca-head__title p {
+	max-width: 60ch;
+	margin: 6px 0 0;
+	color: var(--ca-muted);
+	font-size: 14px;
+}
+
+.ca-head__side {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.ca-seg {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 12px;
+	background: #e8ebf5;
+}
+
+.ca-seg__item {
+	padding: 8px 14px;
+	border: 0;
+	border-radius: 9px;
+	background: transparent;
+	color: #46506a;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.ca-seg__item:hover {
+	color: var(--ca-ink);
+}
+
+.ca-seg__item.is-active {
+	background: var(--ca-surface);
+	color: var(--ca-ink);
+	font-weight: 500;
+	box-shadow: 0 1px 2px rgba(21, 26, 45, .12);
+}
+
+.ca-seg__item:focus-visible,
+.ca-step .components-button:focus-visible {
+	outline: 2px solid var(--ca-accent);
+	outline-offset: 2px;
+}
+
+.ca-state {
+	color: var(--ca-muted);
+	font-size: 13px;
+}
+
+.ca-state.is-dirty {
+	color: #6b4a00;
+}
+
+.ca-state.is-dirty::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: #dba617;
+}
+
+.ca-error {
+	margin-bottom: 20px !important;
+}
+
+.ca-snack {
+	position: fixed;
+	bottom: 24px;
+	left: 50%;
+	z-index: 100;
+	transform: translateX(-50%);
+}
+
+/* ---------- cards ---------- */
+
+.ca-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	max-width: 760px;
+	padding-bottom: 64px;
+}
+
+.ca-card {
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius);
+	background: var(--ca-surface);
+}
+
+.ca-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 22px 24px 0;
+}
+
+.ca-card__head--service {
+	align-items: center;
+	justify-content: flex-start;
+	padding-bottom: 22px;
+	border-bottom: 1px solid var(--ca-line);
+}
+
+.ca-card__head--service > div {
+	flex: 1;
+}
+
+.ca-card__title {
+	margin: 0;
+	color: var(--ca-ink);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.ca-card__desc {
+	max-width: 62ch;
+	margin: 4px 0 0;
+	color: var(--ca-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.ca-card__body {
+	padding: 20px 24px 24px;
+}
+
+.ca-chip {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: #eceef4;
+	color: #46506a;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.ca-chip.is-ok {
+	background: #e6f6ec;
+	color: #17603a;
+}
+
+.ca-chip.is-warn {
+	background: #fff4d6;
+	color: #6b4a00;
+}
+
+/* ---------- connection tiles ---------- */
+
+.ca-tiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	padding-bottom: 64px;
+}
+
+.ca-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px;
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius);
+	background: var(--ca-surface);
+	transition: border-color .15s, box-shadow .15s;
+}
+
+.ca-tile:hover {
+	border-color: #c3cae0;
+	box-shadow: 0 8px 24px -16px rgba(21, 26, 45, .35);
+}
+
+.ca-tile--wide {
+	grid-column: span 2;
+}
+
+.ca-tile__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.ca-mark {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	font-family: var(--ca-display);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.ca-mark.is-blue {
+	background: #eef1ff;
+	color: #2747b8;
+}
+
+.ca-mark.is-violet {
+	background: #f3ecff;
+	color: #5b2ea6;
+}
+
+.ca-mark.is-green {
+	background: #e6f6ec;
+	color: #17603a;
+}
+
+.ca-mark.is-orange {
+	background: #fff0e6;
+	color: #8a3d00;
+}
+
+.ca-tile__title {
+	margin: 4px 0 0;
+	color: var(--ca-ink);
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.ca-tile__text {
+	flex: 1;
+	margin: 0;
+	color: var(--ca-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.ca-tile .ca-tile__action.components-button {
+	align-self: flex-start;
+	margin-top: 4px;
+}
+
+/* ---------- step-by-step guide ---------- */
+
+.ca-detail {
+	max-width: 760px;
+	padding-bottom: 64px;
+}
+
+.ca-detail .ca-back.components-button {
+	margin: 0 0 12px -8px;
+	color: var(--ca-muted);
+}
+
+.ca-steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ca-step {
+	display: flex;
+	gap: 16px;
+	margin: 0;
+	padding: 20px 0;
+	border-top: 1px solid var(--ca-line);
+}
+
+.ca-step:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.ca-step:last-child {
+	padding-bottom: 0;
+}
+
+.ca-step__n {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--ca-soft);
+	color: var(--ca-accent);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.ca-step__main {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+
+.ca-step__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	min-height: 28px;
+}
+
+.ca-step__title {
+	margin: 0;
+	color: var(--ca-ink);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ca-step__text {
+	max-width: 64ch;
+	margin: 0;
+	color: var(--ca-muted);
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.ca-copy {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 8px 8px 14px;
+	border-radius: var(--ca-radius-s);
+	background: var(--ca-bg);
+}
+
+.ca-copy .components-button {
+	flex: none;
+	height: 36px;
+	padding: 0 14px;
+	white-space: nowrap;
+}
+
+.ca-copy code {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	padding: 0;
+	background: none;
+	color: #33405c;
+	font-size: 12.5px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ---------- statistics ---------- */
+
+.ca-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	margin-bottom: 20px;
+}
+
+.ca-kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 20px 22px;
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius);
+	background: var(--ca-surface);
+}
+
+.ca-kpi__label {
+	color: var(--ca-muted);
+	font-size: 13px;
+}
+
+.ca-kpi__value {
+	color: var(--ca-ink);
+	font-family: var(--ca-display);
+	font-size: 34px;
+	font-weight: 700;
+	letter-spacing: -.02em;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.ca-kpi__bar {
+	height: 6px;
+	margin-top: 6px;
+	border-radius: 999px;
+	background: #e8ebf5;
+}
+
+.ca-kpi__bar span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--ca-accent);
+}
+
+.ca-kpi__rate {
+	min-height: 18px;
+	color: var(--ca-muted);
+	font-size: 12.5px;
+}
+
+.ca-kpi__rate strong {
+	color: var(--ca-ink);
+}
+
+.ca-kpi--accent {
+	border-color: var(--ca-bar);
+	background: var(--ca-bar);
+}
+
+.ca-kpi--accent .ca-kpi__label,
+.ca-kpi--accent .ca-kpi__rate {
+	color: #c5cbe0;
+}
+
+.ca-kpi--accent .ca-kpi__value,
+.ca-kpi--accent .ca-kpi__rate strong {
+	color: #fff;
+}
+
+.ca-kpi--accent .ca-kpi__bar {
+	background: var(--ca-bar-soft);
+}
+
+.ca-kpi--accent .ca-kpi__bar span {
+	background: var(--ca-accent-bright);
+}
+
+.ca-table-wrap {
+	overflow-x: auto;
+}
+
+.ca-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13.5px;
+}
+
+.ca-table th,
+.ca-table td {
+	padding: 14px 12px;
+	border-bottom: 1px solid var(--ca-line);
+	text-align: left;
+	white-space: nowrap;
+}
+
+.ca-table th {
+	padding-top: 0;
+	color: var(--ca-muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.ca-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.ca-table .num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.ca-table a {
+	color: var(--ca-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ca-table a:hover {
+	color: var(--ca-accent);
+}
+
+.ca-empty {
+	padding: 48px 24px;
+	color: var(--ca-muted);
+	text-align: center;
+}
+
+.ca--stats .ca-head .components-base-control {
+	min-width: 180px;
+}
+
+.ca--stats .ca-note {
+	margin: 16px 0 0;
+	color: var(--ca-muted);
+	font-size: 12.5px;
+}
+
+/* ---------- requests: list ---------- */
+
+.snqc-app--requests .wrap,
+.snqc-app--calcs.edit-php .wrap {
+	margin-top: 24px;
+}
+
+.snqc-app--requests .wrap > h1,
+.snqc-app--requests .wrap > .wp-heading-inline {
+	margin-bottom: 16px;
+}
+
+.snqc-app--requests .subsubsub,
+.snqc-app--calcs.edit-php .subsubsub {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	float: none;
+	margin: 0 0 16px;
+	padding: 4px;
+	width: fit-content;
+	border-radius: 12px;
+	background: #e8ebf5;
+	color: transparent;
+	font-size: 0;
+}
+
+.snqc-app--requests .subsubsub li,
+.snqc-app--calcs.edit-php .subsubsub li {
+	margin: 0;
+}
+
+.snqc-app--requests .subsubsub a,
+.snqc-app--calcs.edit-php .subsubsub a {
+	display: inline-block;
+	padding: 7px 12px;
+	border-radius: 9px;
+	color: #46506a;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.snqc-app--requests .subsubsub a:hover,
+.snqc-app--calcs.edit-php .subsubsub a:hover {
+	color: var(--ca-ink);
+}
+
+.snqc-app--requests .subsubsub a.current,
+.snqc-app--calcs.edit-php .subsubsub a.current {
+	background: var(--ca-surface);
+	color: var(--ca-ink);
+	font-weight: 500;
+	box-shadow: 0 1px 2px rgba(21, 26, 45, .12);
+}
+
+.snqc-app--requests .subsubsub .count,
+.snqc-app--calcs.edit-php .subsubsub .count {
+	color: var(--ca-muted);
+	font-weight: 400;
+}
+
+.snqc-app--requests .tablenav,
+.snqc-app--calcs.edit-php .tablenav {
+	height: auto;
+	margin: 0 0 12px;
+}
+
+.snqc-app--requests .tablenav .actions,
+.snqc-app--calcs.edit-php .tablenav .actions {
+	padding-bottom: 4px;
+}
+
+.snqc-app--requests .tablenav select,
+.snqc-app--calcs.edit-php .tablenav select,
+.snqc-app--requests .tablenav .button,
+.snqc-app--calcs.edit-php .tablenav .button,
+.snqc-app--requests .search-box input[type="search"],
+.snqc-app--calcs.edit-php .search-box input[type="search"],
+.snqc-app--requests .search-box .button,
+.snqc-app--calcs.edit-php .search-box .button {
+	min-height: 36px;
+	border-color: #c9cfe0;
+	border-radius: var(--ca-radius-s);
+	line-height: 34px;
+}
+
+.snqc-app--requests .tablenav .button,
+.snqc-app--calcs.edit-php .tablenav .button,
+.snqc-app--requests .search-box .button,
+.snqc-app--calcs.edit-php .search-box .button {
+	background: var(--ca-surface);
+	color: var(--ca-accent);
+	font-weight: 500;
+}
+
+.snqc-app--requests .wp-list-table,
+.snqc-app--calcs.edit-php .wp-list-table {
+	overflow: hidden;
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius);
+	border-spacing: 0;
+	box-shadow: none;
+}
+
+.snqc-app--requests .wp-list-table thead th,
+.snqc-app--calcs.edit-php .wp-list-table thead th,
+.snqc-app--requests .wp-list-table thead td,
+.snqc-app--calcs.edit-php .wp-list-table thead td,
+.snqc-app--requests .wp-list-table tfoot th,
+.snqc-app--calcs.edit-php .wp-list-table tfoot th,
+.snqc-app--requests .wp-list-table tfoot td,
+.snqc-app--calcs.edit-php .wp-list-table tfoot td {
+	padding-top: 12px;
+	padding-bottom: 12px;
+	border-color: var(--ca-line);
+	background: #fbfbfe;
+	color: var(--ca-muted);
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.snqc-app--requests .wp-list-table thead a,
+.snqc-app--calcs.edit-php .wp-list-table thead a,
+.snqc-app--requests .wp-list-table tfoot a,
+.snqc-app--calcs.edit-php .wp-list-table tfoot a {
+	color: var(--ca-muted);
+}
+
+.snqc-app--requests .wp-list-table tfoot,
+.snqc-app--calcs.edit-php .wp-list-table tfoot {
+	display: none;
+}
+
+.snqc-app--requests .wp-list-table tbody tr,
+.snqc-app--calcs.edit-php .wp-list-table tbody tr,
+.snqc-app--requests .wp-list-table.striped > tbody > :nth-child(odd),
+.snqc-app--calcs.edit-php .wp-list-table.striped > tbody > :nth-child(odd) {
+	background: var(--ca-surface);
+}
+
+.snqc-app--requests .wp-list-table tbody tr:hover,
+.snqc-app--calcs.edit-php .wp-list-table tbody tr:hover {
+	background: #fafbff;
+}
+
+.snqc-app--requests .wp-list-table tbody td,
+.snqc-app--calcs.edit-php .wp-list-table tbody td,
+.snqc-app--requests .wp-list-table tbody th,
+.snqc-app--calcs.edit-php .wp-list-table tbody th {
+	padding-top: 14px;
+	padding-bottom: 14px;
+	border-top: 1px solid var(--ca-line);
+	box-shadow: none;
+	color: var(--ca-ink);
+	font-size: 13.5px;
+	vertical-align: middle;
+}
+
+.snqc-app--requests .wp-list-table tbody tr:first-child td,
+.snqc-app--calcs.edit-php .wp-list-table tbody tr:first-child td,
+.snqc-app--requests .wp-list-table tbody tr:first-child th,
+.snqc-app--calcs.edit-php .wp-list-table tbody tr:first-child th {
+	border-top: 0;
+}
+
+/* Sortable headers pad their link by 8px while cells use 10px: line the labels up with the cells. */
+.snqc-app--requests .wp-list-table thead .sortable a,
+.snqc-app--requests .wp-list-table thead .sorted a,
+.snqc-app--calcs.edit-php .wp-list-table thead .sortable a,
+.snqc-app--calcs.edit-php .wp-list-table thead .sorted a {
+	padding-right: 10px;
+	padding-left: 10px;
+}
+
+/* Hidden row actions still take a line under the title and push it above the row's middle.
+   Keep them in the flow right under the title (so a title of two or three lines never overlaps them),
+   and cancel their height with a negative margin so the title centres like every other cell. */
+@media (min-width: 783px) {
+	.snqc-app--requests .wp-list-table tbody .column-primary strong,
+	.snqc-app--calcs.edit-php .wp-list-table tbody .column-primary strong {
+		display: block;
+		margin: 0;
+	}
+
+	.snqc-app--requests .wp-list-table tbody .column-primary .row-actions,
+	.snqc-app--calcs.edit-php .wp-list-table tbody .column-primary .row-actions {
+		margin: 0 0 -1.2em;
+		padding: 0;
+		font-size: 12px;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+}
+
+.snqc-app--requests .wp-list-table .row-title,
+.snqc-app--calcs.edit-php .wp-list-table .row-title {
+	color: var(--ca-ink);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.snqc-app--requests .wp-list-table .row-title:hover,
+.snqc-app--calcs.edit-php .wp-list-table .row-title:hover {
+	color: var(--ca-accent);
+}
+
+.snqc-app--requests .wp-list-table .column-snqc_total,
+.snqc-app--calcs.edit-php .wp-list-table .column-snqc_total {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+.snqc-app .snqc-status {
+	padding: 4px 12px;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/* ---------- requests: one request ---------- */
+
+.snqc-app--requests.post-php .postbox {
+	overflow: hidden;
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius);
+	box-shadow: none;
+}
+
+.snqc-app--requests.post-php .postbox .postbox-header {
+	border-bottom-color: var(--ca-line);
+}
+
+.snqc-app--requests.post-php .postbox .postbox-header h2 {
+	padding: 16px 20px;
+	color: var(--ca-ink);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.snqc-app--requests.post-php .postbox .inside {
+	margin: 0;
+	padding: 16px 20px 20px;
+}
+
+.snqc-app--requests.post-php .postbox input[type="text"],
+.snqc-app--requests.post-php .postbox textarea,
+.snqc-app--requests.post-php .postbox select {
+	border-color: #c9cfe0;
+	border-radius: var(--ca-radius-s);
+}
+
+.snqc-app--requests.post-php .postbox input[type="text"],
+.snqc-app--requests.post-php .postbox select {
+	min-height: 40px;
+}
+
+.snqc-app--requests.post-php .postbox textarea {
+	padding: 10px 12px;
+}
+
+.snqc-app--requests.post-php .postbox .button {
+	min-height: 38px;
+	border-radius: var(--ca-radius-s);
+	line-height: 36px;
+}
+
+.snqc-app--requests.post-php .postbox .button-primary {
+	border-color: var(--ca-accent);
+	background: var(--ca-accent);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 960px) {
+	.ca-tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ca-kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 782px) {
+	body.snqc-app #wpbody-content > .wrap,
+	body.snqc-app #screen-meta,
+	body.snqc-app #screen-meta-links {
+		margin-left: 12px;
+		margin-right: 12px;
+	}
+
+	.snqc-bar {
+		flex-wrap: wrap;
+		gap: 8px 16px;
+		padding: 12px;
+	}
+
+	.snqc-bar__nav {
+		order: 3;
+		flex-basis: 100%;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+
+	.snqc-bar__brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+		flex: 1;
+	}
+
+	.ca-head {
+		position: static;
+		margin: 0 0 20px;
+		padding: 0;
+	}
+
+	.ca-tiles,
+	.ca-kpis {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ca-tile--wide {
+		grid-column: auto;
+	}
+}
+
+/* ---------- headings of the classic screens ---------- */
+
+body.snqc-app #wpbody-content > .wrap {
+	margin-top: 24px;
+}
+
+.snqc-app .wrap .page-title-action {
+	top: -5px;
+	margin-left: 12px;
+	padding: 4px 12px;
+	border-color: var(--ca-accent);
+	border-radius: 8px;
+	color: var(--ca-accent);
+	font-weight: 500;
+}
+
+.snqc-app--requests .column-date br:first-child {
+	display: none;
+}
+
+/* Below 600px WordPress stops fixing its toolbar and pads #wpbody for it; the product bar sits above #wpbody. */
+@media screen and (max-width: 600px) {
+	.snqc-bar {
+		padding-top: 58px;
+	}
+
+	body.snqc-app #wpbody {
+		padding-top: 0;
+	}
+}
+
+/* ---------- builder ---------- */
+
+/* Page: the calculator name as a heading you can type in, calm side boxes. */
+.snqc-app--calcs #titlediv #title {
+	height: auto;
+	padding: 6px 0;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--ca-ink);
+	font-family: var(--ca-display);
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -.02em;
+}
+
+.snqc-app--calcs #titlediv #title:hover {
+	border-bottom-color: var(--ca-line);
+}
+
+.snqc-app--calcs #titlediv #title:focus {
+	border-bottom-color: var(--ca-accent);
+}
+
+.snqc-app--calcs #titlediv #title-prompt-text {
+	padding: 10px 0;
+	font-family: var(--ca-display);
+	font-size: 26px;
+}
+
+.snqc-app--calcs.post-php .wrap > h1,
+.snqc-app--calcs.post-new-php .wrap > h1 {
+	color: var(--ca-muted);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.snqc-app--calcs .postbox {
+	overflow: hidden;
+	/* "clip" rounds the corners without becoming a scroll box, so the live preview can stay in view. */
+	overflow: clip;
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius);
+	box-shadow: none;
+}
+
+.snqc-app--calcs .postbox .postbox-header {
+	border-bottom-color: var(--ca-line);
+}
+
+.snqc-app--calcs #snqc_builder.postbox,
+.snqc-app--calcs .postbox:has(> .inside > #snqc-builder-root) {
+	border: 0;
+	background: transparent;
+}
+
+.snqc-app--calcs .postbox:has(.cb) > .postbox-header {
+	display: none;
+}
+
+.snqc-app--calcs .postbox:has(.cb) > .inside {
+	margin: 0;
+	padding: 0;
+}
+
+.snqc-app--calcs #publish {
+	min-height: 38px;
+	border-color: var(--ca-accent);
+	border-radius: var(--ca-radius-s);
+	background: var(--ca-accent);
+}
+
+/* Shell */
+.snqc-app .cb {
+	--cb-border: var(--ca-line);
+	--cb-muted: var(--ca-muted);
+	--cb-accent: var(--ca-accent);
+	--cb-soft: var(--ca-soft);
+	border-color: var(--ca-line);
+	border-radius: var(--ca-radius);
+	color: var(--ca-ink);
+}
+
+.snqc-app .cb-tabs .components-tab-panel__tabs {
+	gap: 4px;
+	padding: 0 250px 0 16px;
+	border-bottom-color: var(--ca-line);
+}
+
+.snqc-app .cb-tabs .components-tab-panel__tabs-item {
+	height: 56px;
+	padding: 0 12px;
+	color: var(--ca-muted);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.snqc-app .cb-tabs .components-tab-panel__tabs-item:hover {
+	color: var(--ca-ink);
+}
+
+.snqc-app .cb-tabs .components-tab-panel__tabs-item.is-active,
+.snqc-app .cb-tabs .components-tab-panel__tabs-item[aria-selected="true"] {
+	color: var(--ca-ink);
+	font-weight: 600;
+}
+
+.snqc-app .cb-tabs .components-tab-panel__tab-content {
+	padding: 24px;
+}
+
+.snqc-app .cb-history {
+	gap: 6px;
+	height: 56px;
+	right: 16px;
+	border-radius: 0 var(--ca-radius) 0 0;
+}
+
+.cb-history__state {
+	margin: 0 4px 0 8px;
+	color: #6b4a00;
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+.cb-history__state::before {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: #dba617;
+}
+
+/* Controls: one quiet style for labels, clear difference between a section title, a label and a hint. */
+.snqc-app .cb .components-text-control__input,
+.snqc-app .cb .components-textarea-control__input,
+.snqc-app .cb .components-select-control__input,
+.snqc-app .cb .components-input-control__backdrop {
+	border-radius: var(--ca-radius-s) !important;
+}
+
+.snqc-app .cb .components-text-control__input,
+.snqc-app .cb .components-textarea-control__input {
+	border-color: #c9cfe0;
+}
+
+.snqc-app .cb .components-input-control__backdrop {
+	border-color: #c9cfe0 !important;
+}
+
+.snqc-app .cb .components-base-control__label,
+.snqc-app .cb .components-input-control__label,
+.snqc-app .cb .components-base-control .components-base-control__label {
+	margin-bottom: 6px;
+	color: var(--ca-ink);
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.snqc-app .cb .components-base-control__help,
+.snqc-app .cb .cb-hint {
+	color: var(--ca-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+
+.snqc-app .cb .components-button.is-primary,
+.snqc-app .cb .components-button.is-secondary {
+	border-radius: var(--ca-radius-s);
+	font-weight: 500;
+}
+
+.snqc-app .cb .components-button.is-compact {
+	border-radius: 8px;
+}
+
+.snqc-app .cb .components-notice {
+	margin: 0;
+	border-radius: var(--ca-radius-s);
+}
+
+/* Panels: a title that reads as a title, air instead of boxes. */
+.snqc-app .cb .cb-panel {
+	padding: 0 0 28px;
+	border: 0;
+	border-radius: 0;
+}
+
+.snqc-app .cb .cb-panel + .cb-panel {
+	margin-top: 0;
+	padding-top: 28px;
+	border-top: 1px solid var(--ca-line);
+}
+
+.snqc-app .cb .cb-panel__title {
+	margin: 0 0 4px;
+	color: var(--ca-ink);
+	font-family: var(--ca-display);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -.01em;
+}
+
+.snqc-app .cb .cb-panel > .cb-hint {
+	max-width: 68ch;
+	margin-bottom: 18px;
+	font-size: 13px;
+}
+
+.snqc-app .cb .cb-panel__title + :not(.cb-hint) {
+	margin-top: 14px;
+}
+
+/* Fields: the list is the map of the calculator, the editor is the one thing in focus. */
+.snqc-app .cb .cb-structure,
+.snqc-app .cb .cb-step {
+	border-color: var(--ca-line);
+	border-radius: 14px;
+	background: var(--ca-bg);
+}
+
+.snqc-app .cb .cb-item {
+	min-height: 46px;
+	padding: 3px 6px 3px 4px;
+	border-color: transparent;
+	border-radius: 10px;
+	box-shadow: 0 0 0 1px var(--ca-line);
+}
+
+.snqc-app .cb .cb-item:hover {
+	box-shadow: 0 0 0 1px #c3cae0;
+}
+
+.snqc-app .cb .cb-item.is-selected {
+	background: var(--ca-soft);
+	box-shadow: 0 0 0 2px var(--ca-accent);
+}
+
+.snqc-app .cb .cb-item--child {
+	min-height: 38px;
+	background: var(--ca-bg);
+}
+
+.snqc-app .cb .cb-children {
+	flex-basis: calc(100% - 34px);
+	margin-left: 34px;
+	border-left-color: var(--ca-line);
+}
+
+.snqc-app .cb .cb-hours__row {
+	border-color: var(--ca-line);
+	border-radius: 10px;
+}
+
+.snqc-app .cb .cb-item__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 8px;
+	background: var(--ca-soft);
+	color: var(--ca-accent);
+}
+
+.snqc-app .cb .cb-item.is-selected .cb-item__icon {
+	background: var(--ca-accent);
+	color: #fff;
+}
+
+.snqc-app .cb .cb-item__label {
+	font-size: 13.5px;
+	font-weight: 500;
+}
+
+.snqc-app .cb .cb-inspector {
+	border-color: var(--ca-line);
+	border-radius: 14px;
+	box-shadow: 0 12px 32px -24px rgba(21, 26, 45, .45);
+}
+
+.snqc-app .cb .cb-inspector__head {
+	padding: 16px 20px;
+	border-bottom-color: var(--ca-line);
+	font-family: var(--ca-display);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.snqc-app .cb .cb-inspector .components-panel__body {
+	border-color: var(--ca-line);
+}
+
+
+
+
+
+/* Form & email: sections on the left, one group at a time. */
+.cb-sub {
+	display: grid;
+	gap: 24px;
+	align-items: start;
+}
+
+@container (min-width: 760px) {
+	.cb-sub {
+		grid-template-columns: 220px minmax(0, 620px);
+		gap: 40px;
+	}
+
+	.cb-sub__nav {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+	}
+}
+
+.cb-sub__nav {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cb-sub__nav .cb-sub__item.components-button {
+	justify-content: flex-start;
+	gap: 10px;
+	width: 100%;
+	height: 42px;
+	padding: 0 12px;
+	border-radius: 10px;
+	color: #46506a;
+	font-size: 13.5px;
+	font-weight: 500;
+}
+
+.cb-sub__nav .cb-sub__item.components-button:hover {
+	background: var(--ca-bg, #f6f7fb);
+	color: var(--ca-ink, #1d2433);
+}
+
+.cb-sub__nav .cb-sub__item.components-button.is-active {
+	background: var(--ca-soft, #eef1ff);
+	color: var(--ca-accent, #2747b8);
+	font-weight: 600;
+}
+
+.cb-sub__label {
+	flex: 1;
+	text-align: start;
+}
+
+.cb-sub__state {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #eceef4;
+	color: #46506a;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.cb-sub__state.is-on {
+	background: #e6f6ec;
+	color: #17603a;
+}
+
+/* Appearance: settings on the left, the calculator itself next to them. */
+.cb-look {
+	display: grid;
+	gap: 24px;
+	align-items: start;
+}
+
+@container (min-width: 860px) {
+	.cb-look {
+		grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+	}
+
+	.cb-look__preview {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 32px);
+		overflow: auto;
+		padding: 16px;
+		border-radius: 14px;
+		background: var(--ca-bg, #f6f7fb);
+	}
+}
+
+.cb-look__label {
+	margin: 0 0 12px;
+	color: var(--ca-muted, #5b6475);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.snqc-app .cb .cb-look__settings .components-panel__body {
+	border-color: var(--ca-line);
+}
+
+
+
+/* Stubborn uppercase labels of some components. */
+.snqc-app .cb label.components-base-control__label,
+.snqc-app .cb label.components-input-control__label,
+.snqc-app .cb .components-toggle-group-control + label,
+.snqc-app .cb .components-base-control__field > label,
+.snqc-app .ca label.components-base-control__label,
+.snqc-app .ca label.components-input-control__label,
+.snqc-app .ca .components-base-control__field > label {
+	color: var(--ca-ink) !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+/* Appearance: ready-made styles. */
+.cb-look__styles {
+	padding-bottom: 20px;
+}
+
+.cb-look__styles .cb-hint {
+	margin-bottom: 14px;
+}
+
+.cb-styles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.cb-style {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px;
+	border: 1px solid var(--ca-line, #dfe3ef);
+	border-radius: 12px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition: border-color .15s, box-shadow .15s;
+}
+
+.cb-style:hover {
+	border-color: #c3cae0;
+}
+
+.cb-style.is-active {
+	border-color: var(--ca-accent, #2747b8);
+	box-shadow: 0 0 0 1px var(--ca-accent, #2747b8);
+}
+
+.cb-style:focus-visible {
+	outline: 2px solid var(--ca-accent, #2747b8);
+	outline-offset: 2px;
+}
+
+.cb-style__swatch {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 8px;
+	padding: 10px;
+	border: 1px solid;
+}
+
+.cb-style__line {
+	width: 46%;
+	height: 5px;
+	border-radius: 3px;
+	opacity: .85;
+}
+
+.cb-style__option {
+	height: 16px;
+	border: 1.5px solid;
+}
+
+.cb-style__btn {
+	align-self: flex-end;
+	width: 38%;
+	height: 14px;
+}
+
+.cb-style__name {
+	color: var(--ca-ink, #1d2433);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.cb-style__text {
+	color: var(--ca-muted, #5b6475);
+	font-size: 11.5px;
+	line-height: 1.35;
+}
+
+/* Appearance settings sit in one bordered column: the style picker needs its own padding there. */
+.snqc-app .cb .cb-look__settings {
+	border-color: var(--ca-line);
+	border-radius: 14px;
+}
+
+.snqc-app .cb .cb-look__styles {
+	padding: 20px 16px;
+}
+
+/* Templates */
+.snqc-app .cb .cb-template {
+	padding: 20px;
+	border-color: var(--ca-line);
+	border-radius: 14px;
+}
+
+.snqc-app .cb .cb-template strong {
+	color: var(--ca-ink);
+	font-size: 16px;
+}
+
+.snqc-app .cb .cb-template > span:not(.dashicon) {
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.snqc-app .cb .cb-template__meta {
+	font-size: 13px;
+}
+
+.snqc-app .cb .cb-gallery__title {
+	color: var(--ca-ink);
+	font-family: var(--ca-display);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.snqc-app .cb .cb-gallery__title span {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 13px;
+}
+
+/* ---------- readable sizes ---------- */
+
+/* WordPress admin text is 13px and its compact buttons 24–32px; Quote Calculator's screens use a larger scale. */
+.snqc-app .cb,
+.snqc-app .ca {
+	font-size: 14px;
+}
+
+.snqc-app .cb .components-text-control__input,
+.snqc-app .cb .components-textarea-control__input,
+.snqc-app .cb .components-select-control__input,
+.snqc-app .cb .components-input-control__input,
+.snqc-app .ca .components-text-control__input,
+.snqc-app .ca .components-textarea-control__input,
+.snqc-app .ca .components-select-control__input,
+.snqc-app .ca .components-input-control__input {
+	font-size: 14px !important;
+}
+
+.snqc-app .cb label.components-base-control__label,
+.snqc-app .cb label.components-input-control__label,
+.snqc-app .cb .components-base-control__field > label,
+.snqc-app .cb .components-toggle-control__label,
+.snqc-app .cb .components-checkbox-control__label,
+.snqc-app .ca .components-base-control__label,
+.snqc-app .ca .components-input-control__label,
+.snqc-app .ca .components-toggle-control__label,
+.snqc-app .ca .components-checkbox-control__label {
+	font-size: 14px !important;
+}
+
+.snqc-app .cb .components-base-control__help,
+.snqc-app .cb .cb-hint,
+.snqc-app .ca .components-base-control__help,
+.snqc-app .ca .cb-hint {
+	font-size: 13px;
+}
+
+.snqc-app .cb .components-button,
+.snqc-app .ca .components-button {
+	font-size: 14px;
+}
+
+.snqc-app .cb .components-button.is-compact:not(.has-icon:not(.has-text)),
+.snqc-app .ca .components-button.is-compact:not(.has-icon:not(.has-text)),
+.snqc-app .cb .components-button.is-small:not(.has-icon:not(.has-text)) {
+	height: 36px;
+	min-height: 36px;
+	padding: 0 14px;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.snqc-app .cb .cb-item__label {
+	font-size: 14px;
+}
+
+.snqc-app .cb .cb-gallery__cats {
+	gap: 8px;
+}
+
+.snqc-app .cb .cb-gallery__search {
+	flex-basis: 320px;
+}
+
+.snqc-app .cb .cb-gallery__search .components-input-control__container,
+.snqc-app .cb .cb-gallery__search input {
+	min-height: 40px;
+}
+
+.snqc-app .cb .cb-template {
+	position: relative;
+}
+
+.snqc-app .cb .cb-template.is-static {
+	cursor: default;
+}
+
+.snqc-app .cb .cb-template.is-static:not(.is-active):hover {
+	border-color: var(--ca-line);
+	background: #fff;
+}
+
+.snqc-app .cb .cb-template__apply {
+	margin-top: auto;
+	padding-top: 14px;
+}
+
+/* Same height as the button it stands in for, so cards in a row keep their bottoms aligned. */
+.snqc-app .cb .cb-template__state {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	color: var(--ca-muted);
+	font-size: 13px;
+}
+
+.snqc-app .cb .cb-template.is-active {
+	border-color: var(--ca-accent);
+	box-shadow: inset 0 0 0 1px var(--ca-accent);
+	background: #f3f5ff;
+}
+
+.snqc-app .cb .cb-template__tick {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 9px 3px 6px;
+	border-radius: 999px;
+	background: var(--ca-accent);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.snqc-app .cb .cb-template__tick .dashicon,
+.snqc-app .cb .cb-template:hover .cb-template__tick .dashicon {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: #fff;
+	font-size: 16px;
+	line-height: 16px;
+}
+
+.snqc-app .cb .cb-style__name {
+	font-size: 14px;
+}
+
+.snqc-app .cb .cb-style__text {
+	font-size: 12.5px;
+}
+
+.snqc-app .cb .cb-sub__nav .cb-sub__item.components-button {
+	height: 44px;
+	font-size: 14px;
+}
+
+.cb-sub__state {
+	font-size: 12px;
+}
+
+.cb-history__state {
+	font-size: 13px;
+}
+
+/* ---------- option groups (one rule set for every collapsible group in the builder) ---------- */
+
+/*
+ * A group's title is the same size, the same indent and the same full width whether the group
+ * is open or closed; its controls line up with the title and keep one vertical rhythm.
+ */
+.snqc-app .cb .components-panel__body,
+.snqc-app .cb .components-panel__body.is-opened {
+	display: block;
+	margin: 0;
+	padding: 0;
+	border-color: var(--ca-line);
+}
+
+.snqc-app .cb .components-panel__body > .components-panel__body-title,
+.snqc-app .cb .components-panel__body.is-opened > .components-panel__body-title {
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none;
+}
+
+.snqc-app .cb .components-panel__body .components-panel__body-toggle.components-button,
+.snqc-app .cb .components-panel__body:not(.is-opened) .components-panel__body-toggle.components-button {
+	width: 100%;
+	height: auto;
+	min-height: 56px;
+	padding: 16px 52px 16px 20px;
+	border-radius: 0;
+	color: var(--ca-ink);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: start;
+}
+
+.snqc-app .cb .components-panel__body:not(.is-opened) .components-panel__body-toggle.components-button {
+	color: #3d4760;
+	font-weight: 500;
+}
+
+.snqc-app .cb .components-panel__body .components-panel__body-toggle.components-button:hover {
+	background: var(--ca-bg);
+}
+
+.snqc-app .cb .components-panel__body .components-panel__body-toggle.components-button:focus,
+.snqc-app .cb .components-panel__body .components-panel__body-toggle.components-button:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 2px var(--ca-accent);
+}
+
+.snqc-app .cb .components-panel__body .components-panel__body-toggle.components-button:focus:not(:focus-visible) {
+	box-shadow: none;
+}
+
+.snqc-app .cb .components-panel__body .components-panel__arrow {
+	right: 20px;
+}
+
+/* Everything inside an open group: aligned with the title, 18px apart. */
+.snqc-app .cb .components-panel__body.is-opened {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: 0 20px 24px !important;
+}
+
+.snqc-app .cb .components-panel__body.is-opened > .components-panel__body-title {
+	margin: 0 -20px -6px !important;
+}
+
+.snqc-app .cb .components-panel__body.is-opened > * {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* One rhythm for stacks of controls everywhere. */
+.snqc-app .cb .cb-stack,
+.snqc-app .ca .cb-stack {
+	gap: 18px;
+}
+
+.snqc-app .cb .cb-stack--tight,
+.snqc-app .ca .cb-stack--tight {
+	gap: 10px;
+}
+
+.snqc-app .cb .cb-grid2,
+.snqc-app .ca .cb-grid2 {
+	gap: 16px;
+}
+
+.snqc-app .cb .components-base-control,
+.snqc-app .ca .components-base-control {
+	margin-bottom: 0;
+}
+
+.snqc-app .cb .components-base-control__help,
+.snqc-app .ca .components-base-control__help {
+	margin-top: 6px;
+	margin-bottom: 0;
+}
+
+.snqc-app .cb .components-toggle-control .components-base-control__help {
+	margin-top: 4px;
+}
+
+.ca-mark.is-logo {
+	justify-content: flex-start;
+	width: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+/* The companies' logos are wide and each has its own built-in margins: one visual size for all. */
+.ca-mark.is-logo img {
+	display: block;
+	width: auto;
+	height: 26px;
+	max-width: 132px;
+	object-fit: contain;
+}
+
+.ca-mark.is-stripe img {
+	height: 34px;
+}
+
+.ca-mark.is-woo img {
+	height: 20px;
+}
+
+.ca-mark.is-turnstile img {
+	height: 30px;
+}
+
+.ca-mark.is-calendar {
+	padding: 0;
+}
+
+.ca-mark.is-calendar img {
+	height: 34px;
+}
+
+/* Combobox (currency) in the same shape as the other fields. */
+.snqc-app .cb .components-combobox-control__suggestions-container,
+.snqc-app .ca .components-combobox-control__suggestions-container {
+	border-color: #c9cfe0;
+	border-radius: var(--ca-radius-s);
+}
+
+.snqc-app .cb .components-combobox-control__suggestions-container input,
+.snqc-app .ca .components-combobox-control__suggestions-container input {
+	font-size: 14px;
+}
+
+/* Dropdowns stack their label with a gap of their own: bring it to the same 6px as text fields. */
+.snqc-app .cb .components-input-base,
+.snqc-app .ca .components-input-base {
+	gap: 6px;
+}
+
+.snqc-app .cb .components-input-base label.components-input-control__label,
+.snqc-app .ca .components-input-base label.components-input-control__label,
+.snqc-app .cb .components-input-base > .components-flex-item > label,
+.snqc-app .ca .components-input-base > .components-flex-item > label {
+	margin-bottom: 0 !important;
+}
+
+/* ---------- layout picker ---------- */
+
+.cb-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 34%;
+	gap: 6px;
+	height: 62px;
+	margin-bottom: 8px;
+	padding: 8px;
+	border: 1px solid var(--ca-line, #dfe3ef);
+	border-radius: 8px;
+	background: var(--ca-bg, #f6f7fb);
+}
+
+.cb-layout__fields {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.cb-layout__fields i {
+	flex: 1 1 0;
+	border: 1px solid #c9cfe0;
+	border-radius: 3px;
+	background: #fff;
+}
+
+.cb-layout__sum {
+	border-radius: 4px;
+	background: var(--ca-accent-bright, #5b7cfa);
+	opacity: .85;
+}
+
+.cb-layout--left .cb-layout__sum {
+	order: -1;
+}
+
+.cb-layout--left {
+	grid-template-columns: 34% minmax(0, 1fr);
+}
+
+.cb-layout--split {
+	gap: 0;
+	padding: 6px;
+}
+
+.cb-layout--split .cb-layout__fields {
+	padding: 5px;
+	border: 1px solid #c9cfe0;
+	border-inline-end: 0;
+	border-radius: 5px 0 0 5px;
+	background: #fff;
+}
+
+.cb-layout--split .cb-layout__sum {
+	border: 1px solid #c9cfe0;
+	border-radius: 0 5px 5px 0;
+	background: #dfe6ff;
+	opacity: 1;
+}
+
+.cb-layout--bottom,
+.cb-layout--center {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) 13px;
+	gap: 5px;
+}
+
+.cb-layout--bottom .cb-layout__fields,
+.cb-layout--center .cb-layout__fields {
+	gap: 4px;
+}
+
+.cb-layout--center {
+	padding-inline: 26%;
+}
+
+/* The calculators list: "New calculator" already sits in the product bar. */
+@media (min-width: 783px) {
+	.snqc-app--calcs.edit-php .wrap .page-title-action {
+		display: none;
+	}
+}
+
+.snqc-app--calcs.edit-php .wp-list-table code {
+	display: inline-block;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: var(--ca-bg, #f6f7fb);
+	color: var(--ca-ink, #1d2433);
+	font-size: 12.5px;
+}
+
+/* ---------- builder on phones ---------- */
+
+.snqc-app .cb-tabs .components-tab-panel__tabs-item {
+	flex: none;
+	white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+	.snqc-app .cb-tabwrap {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.snqc-app .cb-history {
+		position: static;
+		order: -1;
+		justify-content: flex-end;
+		height: 52px;
+		padding: 0 12px;
+		border-bottom: 1px solid var(--ca-line);
+		border-radius: var(--ca-radius) var(--ca-radius) 0 0;
+	}
+
+	.snqc-app .cb-tabs .components-tab-panel__tabs {
+		padding: 0 8px;
+		scrollbar-width: none;
+	}
+
+	.snqc-app .cb-tabs .components-tab-panel__tabs-item {
+		height: 48px;
+	}
+
+	.snqc-app .cb-tabs .components-tab-panel__tab-content {
+		padding: 16px 12px;
+	}
+}
+
+/* The builder comes first on narrow screens; Publish and Embed follow it. */
+@media (max-width: 850px) {
+	.snqc-app--calcs.post-php #post-body,
+	.snqc-app--calcs.post-new-php #post-body {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.snqc-app--calcs.post-php #postbox-container-1,
+	.snqc-app--calcs.post-new-php #postbox-container-1 {
+		order: 3;
+	}
+}
+
+@media (max-width: 782px) {
+	.snqc-app .wp-list-table tbody .check-column {
+		vertical-align: top;
+	}
+}
+
+/* Export and Import sit side by side as equals. */
+.snqc-app .cb .cb-cols > .cb-panel,
+.snqc-app .cb .cb-cols > .cb-panel + .cb-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 20px;
+	border: 1px solid var(--ca-line);
+	border-radius: var(--ca-radius-sm, 10px);
+}
+
+.snqc-app .cb .cb-cols > .cb-panel .components-button {
+	align-self: flex-start;
+}
+
+.snqc-app .cb .cb-cols > .cb-panel textarea {
+	min-height: 150px;
+	font-family: Menlo, Consolas, monospace;
+	font-size: 12.5px;
+}
+
+/* ---------- export buttons on the requests list ---------- */
+
+.snqc-app .snqc-export {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.snqc-app .snqc-export__label {
+	margin-right: 4px;
+	color: var(--ca-muted, #5b6475);
+	font-size: 13px;
+}
+
+.snqc-app .cb .cb-code textarea {
+	font-family: Menlo, Consolas, monospace;
+	font-size: 12.5px;
+	line-height: 1.5;
+	tab-size: 2;
+	white-space: pre;
+}
+
+/* ---------- statistics: deltas, money tiles, chart ---------- */
+
+.ca-head__side--row {
+	display: flex;
+	gap: 10px;
+}
+
+.ca-head__side--row .components-base-control {
+	min-width: 170px;
+}
+
+.ca--stats.is-loading .ca-kpis,
+.ca--stats.is-loading .ca-card {
+	opacity: .55;
+	transition: opacity .15s;
+}
+
+.ca-kpis--3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ca-kpi__value--m {
+	font-size: 26px;
+}
+
+.ca-delta {
+	display: inline-block;
+	vertical-align: middle;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #eef0f6;
+	color: var(--ca-muted);
+	font-family: var(--ca-sans, inherit);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.ca-delta.is-up {
+	background: #e6f6ec;
+	color: #17603a;
+}
+
+.ca-delta.is-down {
+	background: #fde8ec;
+	color: #9f1239;
+}
+
+.ca-delta--new {
+	background: #eef1ff;
+	color: var(--ca-accent);
+}
+
+.ca-kpi--accent .ca-delta {
+	background: rgba(255, 255, 255, .14);
+	color: #fff;
+}
+
+.ca-chart__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-bottom: 10px;
+	color: var(--ca-muted);
+	font-size: 12.5px;
+}
+
+.ca-chart__key::before {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border-radius: 3px;
+	vertical-align: -1px;
+}
+
+.ca-chart__key--views::before {
+	background: #c9d2f5;
+}
+
+.ca-chart__key--submits::before {
+	background: var(--ca-accent);
+}
+
+.ca-chart__note {
+	margin-left: auto;
+}
+
+.ca-chart__box {
+	position: relative;
+}
+
+.ca-chart__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.ca-chart__grid {
+	stroke: var(--ca-line);
+	stroke-dasharray: 2 4;
+}
+
+.ca-chart__tick {
+	fill: var(--ca-muted);
+	font-size: 11px;
+	font-family: var(--ca-sans, inherit);
+}
+
+.ca-chart__hit {
+	fill: transparent;
+}
+
+.ca-chart__views {
+	fill: #c9d2f5;
+	transition: fill .12s;
+}
+
+.ca-chart__submits {
+	fill: var(--ca-accent);
+}
+
+.ca-chart__bar {
+	outline: none;
+	cursor: default;
+}
+
+.ca-chart__bar.is-hover .ca-chart__hit,
+.ca-chart__bar:focus-visible .ca-chart__hit {
+	fill: rgba(39, 71, 184, .06);
+}
+
+.ca-chart__bar.is-hover .ca-chart__views {
+	fill: #aebaf0;
+}
+
+.ca-chart__tip {
+	position: absolute;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--ca-bar);
+	color: #fff;
+	font-size: 12.5px;
+	line-height: 1.4;
+	white-space: nowrap;
+	transform: translateX(-50%);
+	pointer-events: none;
+	box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5);
+}
+
+.ca-chart__tip strong {
+	margin-bottom: 2px;
+	color: #c5cbe0;
+	font-weight: 500;
+}
+
+.ca-table__edit {
+	margin-left: 6px;
+	color: var(--ca-muted);
+	font-size: 12px;
+	text-decoration: none;
+}
+
+.ca-table tr:hover .ca-table__edit {
+	color: var(--ca-accent);
+}
+
+@media (max-width: 960px) {
+	.ca-kpis--3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.ca-head__side--row {
+		flex-direction: column;
+	}
+
+	.ca-kpis--3 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ca-chart__tip {
+		display: none;
+	}
+}
+
+/* Icon + label: centred on one line, whatever the font's baseline. */
+.snqc-app .button.snqc-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.snqc-app .snqc-icon-btn .dashicons,
+.snqc-app .snqc-files .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.snqc-app .snqc-files li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Request facts: label / value rows above the estimate. */
+.snqc-app .snqc-facts {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 10px 24px;
+	max-width: 640px;
+	align-items: center;
+	margin: 4px 0 20px;
+	padding: 0 0 18px;
+	border-bottom: 1px solid var(--ca-line);
+	font-size: 13.5px;
+}
+
+.snqc-app .snqc-facts dt {
+	color: var(--ca-muted);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+
+.snqc-app .snqc-facts dd {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	color: var(--ca-ink);
+}
+
+.snqc-app .snqc-facts a {
+	color: var(--ca-accent);
+	text-decoration: none;
+}
+
+.snqc-app .snqc-facts a:hover {
+	text-decoration: underline;
+}
+
+.snqc-app .snqc-facts__muted {
+	color: var(--ca-muted);
+}
+
+/* Extra payment after a request is paid in full: folded until needed. */
+.snqc-app .snqc-extra-pay {
+	margin: 4px 0 16px;
+}
+
+.snqc-app .snqc-extra-pay > summary {
+	color: var(--ca-accent);
+	cursor: pointer;
+	font-weight: 500;
+}
+
+.snqc-app .snqc-extra-pay[open] > summary {
+	margin-bottom: 8px;
+}

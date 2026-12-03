@@ -1,0 +1,9 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">snqc_calc</custom-type>
+		<custom-type translate="0">snqc_entry</custom-type>
+	</custom-types>
+	<custom-fields>
+		<custom-field action="copy-once">_snqc_config</custom-field>
+	</custom-fields>
+</wpml-config>
