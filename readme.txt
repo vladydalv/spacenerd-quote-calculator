@@ -27,10 +27,10 @@ https://youtu.be/hpJ1TfwD440
 
 = Looks right on any site =
 
-* 6 styles and 5 layouts, colors from your theme palette
+* 6 design styles and 5 layouts, colors from your theme palette
 * A live estimate, line by line, that stays in view
-* Block or shortcode; isolated from theme styles
-* Works with Polylang and WPML
+* Add it with a block or a shortcode; your theme's CSS can't break it
+* Multilingual sites: works with Polylang and WPML
 * Fast: no jQuery, files load only where a calculator is shown
 
 = Get requests, not just numbers =
@@ -46,16 +46,19 @@ https://youtu.be/hpJ1TfwD440
 
 = Pro =
 
-Everything above, plus:
+Everything in the free version, plus:
 
-* **Conditional logic** for fields and whole steps
-* **Repeatable groups:** rooms, guests, items, each with its own subtotal
-* **Date ranges** and **file uploads**
-* **Online payment or deposit:** Stripe, PayPal or WooCommerce
-* **PDF estimates** and replies with a price and a “Pay online” button
-* **Promo codes**, **calendar sync** (iCal), **webhooks** for Zapier, Make or a CRM
-* **Statistics** and Google Analytics events for every step
-* **25 templates**, translated into 16 languages
+* **Show only what matters:** fields and whole steps appear or hide depending on the visitor's answers
+* **Repeat a block of fields:** several rooms, guests or items, each priced on its own and added up
+* **Date ranges and file uploads:** check-in and check-out, photos, plans
+* **Online payment, full or a deposit:** through your Stripe or PayPal account, or through WooCommerce — if WooCommerce is installed, the payment goes through its checkout with the payment methods your shop already has
+* **PDF estimate:** the visitor downloads it, you get it attached to the email
+* **Reply from WordPress:** send the customer your final price, the PDF and a “Pay online” link
+* **Promo codes:** percent or fixed discount, with an end date and a usage limit
+* **Calendar:** busy days from Google, Apple or Outlook (iCal link) close the same dates in the calculator; your requests show up in your calendar app
+* **Send requests to other apps:** every new request goes as JSON to a webhook address — Zapier, Make, n8n or your CRM
+* **Statistics:** how many visitors saw the calculator, started, reached the form and sent a request; events for Google Analytics and Tag Manager
+* **16 more templates** (25 in total); the plugin and templates in 16 languages
 
 [Compare Free and Pro](https://www.spacenerd.space/#compare) · [Pro demos](https://www.spacenerd.space/pro-demos/)
 
