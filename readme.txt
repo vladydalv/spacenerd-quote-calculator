@@ -71,41 +71,55 @@ Everything in the free version, plus:
 
 == Frequently Asked Questions ==
 
+= Will it work with my theme? =
+
+Yes. The calculator is isolated from the theme, so its styles can't break it.
+
+= Will it work with my page builder? =
+
+Yes, anywhere shortcodes work. In the block editor there is a “Quote Calculator” block.
+
+= Can I take payments online? =
+
+Not in the free version: visitors send a request with the estimate. Pro adds online payment of the full amount or a deposit:
+
+* **Stripe:** cards, Apple Pay, Google Pay and the local methods you turn on in Stripe, such as Bizum, iDEAL or Bancontact
+* **PayPal**
+* **WooCommerce:** if you have a shop, the payment goes through its checkout with the payment methods it already has
+
+Stripe and PayPal work without a shop plugin.
+
 = Is there a limit on calculators or requests? =
 
-No. Create as many calculators as you need and receive any number of requests.
+No.
 
-= Do I need WooCommerce? =
+= Do I need an account or an API key? =
 
-No. The plugin works on its own, without a shop plugin.
+No. Install, activate and build. After activation you may be asked to share usage data; you can skip it.
 
-= Does it work with my theme and page builder? =
+= Will it slow down my site? =
 
-Yes. Add the “Quote Calculator” block, or paste the shortcode anywhere shortcodes work. Your theme's CSS can't break the calculator, so it looks the same on any site.
+No. There is no jQuery, and the files load only on pages that show a calculator.
 
-= Where do requests go? =
+= Will it work with a caching plugin? =
 
-They are saved in your WordPress dashboard with the full estimate, a status and notes. You get an email, and the customer can get a copy of the estimate.
+Yes. The form doesn't depend on anything that expires in a cached page.
 
-= Can I change the design? =
+= Can I use it on a multilingual site? =
 
-Yes: 6 styles, 5 layouts, colors from your theme palette, radius and spacing. Each calculator can also have its own CSS.
+Yes, with Polylang and WPML.
 
-= Which currencies are supported? =
+= Do visitors have to register? =
 
-35 currencies. The symbol position and number format can be changed for each calculator.
+No. They fill in the form and send the request.
 
-= Does it work on a multilingual site? =
+= Does the plugin send data to other services? =
 
-Yes, with Polylang and WPML: one calculator per language, and the right one is shown automatically.
+Not by default. Only if you turn on Turnstile, hCaptcha or the WhatsApp button; see “External services”.
 
-= Can visitors change the total? =
+= What happens to my calculators if I delete the plugin? =
 
-No. The total is recalculated on the server.
-
-= What about privacy? =
-
-The request form has a consent checkbox with a link to your privacy policy. Personal data can be exported or erased with the WordPress privacy tools, and old requests can be deleted automatically.
+They stay, together with the requests. One switch in Settings removes everything on deletion.
 
 == Troubleshooting ==
 
