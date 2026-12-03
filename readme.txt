@@ -58,7 +58,8 @@ Everything in the free version, plus:
 * **Calendar:** busy days from Google, Apple or Outlook (iCal link) close the same dates in the calculator; your requests show up in your calendar app
 * **Send requests to other apps:** every new request goes as JSON to a webhook address — Zapier, Make, n8n or your CRM
 * **Statistics:** how many visitors saw the calculator, started, reached the form and sent a request; events for Google Analytics and Tag Manager
-* **16 more templates** (25 in total); the plugin and templates in 16 languages
+* **16 more templates** (25 in total)
+* **Translated into 16 languages:** Czech, Danish, Dutch, Finnish, French, German, Italian, Norwegian, Polish, Portuguese (Portugal and Brazil), Romanian, Spanish, Swedish, Turkish and Ukrainian
 
 [Compare Free and Pro](https://www.spacenerd.space/#compare) · [Pro demos](https://www.spacenerd.space/pro-demos/)
 
@@ -70,6 +71,48 @@ Everything in the free version, plus:
 
 == Frequently Asked Questions ==
 
+= Is it free? =
+
+Yes. The free version has no limits on calculators, fields or requests. Pro adds online payment, conditional logic, PDF estimates and more.
+
+= Do I need WooCommerce? =
+
+No. The plugin works on its own. WooCommerce is only one of the payment options in Pro.
+
+= Does it work with my theme and page builder? =
+
+Yes. Add the “Quote Calculator” block, or paste the shortcode anywhere shortcodes work. Your theme's CSS can't break the calculator, so it looks the same on any site.
+
+= Can customers pay online? =
+
+In Pro: the full amount or a deposit, through Stripe, PayPal or WooCommerce. In the free version visitors send a request with the estimate, and you reply with your terms.
+
+= Where do requests go? =
+
+They are saved in your WordPress dashboard with the full estimate, a status and notes. You get an email, and the customer can get a copy of the estimate.
+
+= Can I change the design? =
+
+Yes: 6 styles, 5 layouts, colors from your theme palette, radius and spacing. Each calculator can also have its own CSS.
+
+= Which currencies are supported? =
+
+35 currencies. The symbol position and number format can be changed for each calculator.
+
+= Does it work on a multilingual site? =
+
+Yes, with Polylang and WPML: one calculator per language, and the right one is shown automatically.
+
+= Can visitors change the total? =
+
+No. The total is recalculated on the server.
+
+= What about privacy? =
+
+The request form has a consent checkbox with a link to your privacy policy. Personal data can be exported or erased with the WordPress privacy tools, and old requests can be deleted automatically.
+
+== Troubleshooting ==
+
 = The calculator does not send requests =
 
 A security plugin may block the WordPress REST API for visitors. Allow the `snqc/v1` routes.
@@ -77,11 +120,6 @@ A security plugin may block the WordPress REST API for visitors. Allow the `snqc
 = Emails do not arrive =
 
 Most hosts need an SMTP plugin and a sender address on your own domain. Check with “Send me a test” in Form & email.
-
-= Can visitors change the total? =
-
-No. The total is recalculated on the server.
-
 
 == Formulas ==
 
